@@ -9,14 +9,20 @@ final class WishStoringViewController: UIViewController {
         static let addWishSection: Int = 0
         static let writtenWishesSection: Int = 1
         static let addWishRows: Int = 1
+
+        static let wishesKey: String = "wishes"
     }
 
     private let table: UITableView = UITableView(frame: .zero)
-    private var wishArray: [String] = ["I wish to center this wish"]
+    private let defaults = UserDefaults.standard
+    private var wishArray: [String] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .blue
+
+        wishArray = defaults.array(forKey: Constants.wishesKey) as? [String] ?? []
+
         configureTable()
     }
 
@@ -73,6 +79,7 @@ extension WishStoringViewController: UITableViewDataSource {
                 guard let self else { return }
 
                 self.wishArray.append(wish)
+                self.defaults.set(self.wishArray, forKey: Constants.wishesKey)
                 self.table.reloadData()
             }
 
