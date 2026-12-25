@@ -129,7 +129,7 @@ final class WishMakerViewController: UIViewController, UIColorPickerViewControll
 
     @objc
     private func addWishButtonPressed() {
-        // this will be done later!
+        present(WishStoringViewController(), animated: true)
     }
 
     private func configureTitle() {
