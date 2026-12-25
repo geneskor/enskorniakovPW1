@@ -59,10 +59,16 @@ final class WishMakerViewController: UIViewController, UIColorPickerViewControll
         static let greenWeight: CGFloat = 0.587
         static let blueWeight: CGFloat = 0.114
         static let brightnessThreshold: CGFloat = 0.5
+        
+        static let buttonBottom: CGFloat = -40
+        static let buttonSide: CGFloat = 20
+        static let buttonText: String = "My wishes"
+        static let buttonTitleColor: UIColor = .systemPink
     }
 
     private let titleLabel = UILabel()
     private let descriptionLabel = UILabel()
+    private let addWishButton: UIButton = UIButton(type: .system)
 
     private let sliderRed = CustomSlider(
         title: Constants.red,
@@ -98,8 +104,32 @@ final class WishMakerViewController: UIViewController, UIColorPickerViewControll
     private func configureUI() {
         configureTitle()
         configureDescription()
+        configureAddWishButton()
         configureSliders()
         applyColor(Constants.backgroundColor)
+    }
+    
+    private func configureAddWishButton() {
+        view.addSubview(addWishButton)
+        addWishButton.translatesAutoresizingMaskIntoConstraints = false
+
+        NSLayoutConstraint.activate([
+            addWishButton.heightAnchor.constraint(equalToConstant: Constants.buttonHeight),
+            addWishButton.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: Constants.buttonBottom),
+            addWishButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Constants.buttonSide),
+            addWishButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Constants.buttonSide)
+        ])
+
+        addWishButton.backgroundColor = Constants.buttonBackgroundColor
+        addWishButton.setTitleColor(Constants.buttonTitleColor, for: .normal)
+        addWishButton.setTitle(Constants.buttonText, for: .normal)
+        addWishButton.layer.cornerRadius = Constants.buttonRadius
+        addWishButton.addTarget(self, action: #selector(addWishButtonPressed), for: .touchUpInside)
+    }
+
+    @objc
+    private func addWishButtonPressed() {
+        // this will be done later!
     }
 
     private func configureTitle() {
@@ -256,8 +286,8 @@ final class WishMakerViewController: UIViewController, UIColorPickerViewControll
                 constant: Constants.stackLeading
             ),
             toggleButton.bottomAnchor.constraint(
-                equalTo: view.bottomAnchor,
-                constant: Constants.stackBottom
+                equalTo: addWishButton.topAnchor,
+                constant: Constants.buttonSpacing
             ),
             toggleButton.heightAnchor.constraint(
                 equalToConstant: Constants.buttonHeight
