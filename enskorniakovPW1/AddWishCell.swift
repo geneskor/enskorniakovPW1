@@ -8,6 +8,7 @@ final class AddWishCell: UITableViewCell {
         static let verticalOffset: CGFloat = 8
         static let spacing: CGFloat = 8
         static let textViewHeight: CGFloat = 80
+        static let textViewHeightPriority: UILayoutPriority = UILayoutPriority(999)
         static let buttonHeight: CGFloat = 44
         static let cornerRadius: CGFloat = 10
         static let buttonText: String = "Add wish"
@@ -52,11 +53,17 @@ final class AddWishCell: UITableViewCell {
         addButton.setTitleColor(Constants.buttonTitleColor, for: .normal)
         addButton.addTarget(self, action: #selector(addWishPressed), for: .touchUpInside)
 
+        let heightConstraint = wishTextView.heightAnchor.constraint(
+            equalToConstant: Constants.textViewHeight
+        )
+
+        heightConstraint.priority = Constants.textViewHeightPriority
+
         NSLayoutConstraint.activate([
             wishTextView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: Constants.verticalOffset),
             wishTextView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: Constants.horizontalOffset),
             wishTextView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -Constants.horizontalOffset),
-            wishTextView.heightAnchor.constraint(equalToConstant: Constants.textViewHeight),
+            heightConstraint,
 
             addButton.topAnchor.constraint(equalTo: wishTextView.bottomAnchor, constant: Constants.spacing),
             addButton.leadingAnchor.constraint(equalTo: wishTextView.leadingAnchor),

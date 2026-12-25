@@ -10,6 +10,7 @@ final class WrittenWishCell: UITableViewCell {
         static let wrapOffsetH: CGFloat = 16
         static let wishLabelOffset: CGFloat = 12
         static let labelHorizontalOffset: CGFloat = 48
+        static let wrapHeightPriority: UILayoutPriority = UILayoutPriority(999)
 
         static let menuButtonSize: CGFloat = 44
         static let menuButtonOffset: CGFloat = 4
@@ -67,12 +68,18 @@ final class WrittenWishCell: UITableViewCell {
         menuButton.accessibilityLabel = Constants.menuAccessibilityLabel
         menuButton.showsMenuAsPrimaryAction = true
 
+        let heightConstraint = wrap.heightAnchor.constraint(
+            greaterThanOrEqualToConstant: Constants.menuButtonSize
+        )
+
+        heightConstraint.priority = Constants.wrapHeightPriority
+
         NSLayoutConstraint.activate([
             wrap.topAnchor.constraint(equalTo: contentView.topAnchor, constant: Constants.wrapOffsetV),
             wrap.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -Constants.wrapOffsetV),
             wrap.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: Constants.wrapOffsetH),
             wrap.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -Constants.wrapOffsetH),
-            wrap.heightAnchor.constraint(greaterThanOrEqualToConstant: Constants.menuButtonSize),
+            heightConstraint,
 
             wishLabel.topAnchor.constraint(equalTo: wrap.topAnchor, constant: Constants.wishLabelOffset),
             wishLabel.bottomAnchor.constraint(equalTo: wrap.bottomAnchor, constant: -Constants.wishLabelOffset),
