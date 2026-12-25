@@ -7,6 +7,7 @@ final class WishStoringViewController: UIViewController {
     }
 
     private let table: UITableView = UITableView(frame: .zero)
+    private var wishArray: [String] = ["I wish to center this wish"]
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -21,6 +22,9 @@ final class WishStoringViewController: UIViewController {
         table.separatorStyle = .singleLine
         table.dataSource = self
         table.layer.cornerRadius = Constants.tableCornerRadius
+        table.rowHeight = UITableView.automaticDimension
+
+        table.register(WrittenWishCell.self, forCellReuseIdentifier: WrittenWishCell.reuseId)
 
         NSLayoutConstraint.activate([
             table.topAnchor.constraint(equalTo: view.topAnchor, constant: Constants.tableOffset),
@@ -35,10 +39,19 @@ final class WishStoringViewController: UIViewController {
 
 extension WishStoringViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 0
+        return wishArray.count
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        return UITableViewCell()
+        let cell = tableView.dequeueReusableCell(
+            withIdentifier: WrittenWishCell.reuseId,
+            for: indexPath
+        )
+
+        guard let wishCell = cell as? WrittenWishCell else { return cell }
+
+        wishCell.configure(with: wishArray[indexPath.row])
+
+        return wishCell
     }
 }
