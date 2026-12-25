@@ -4,6 +4,11 @@ final class WishStoringViewController: UIViewController {
     private enum Constants {
         static let tableCornerRadius: CGFloat = 20
         static let tableOffset: CGFloat = 20
+
+        static let numberOfSections: Int = 2
+        static let addWishSection: Int = 0
+        static let writtenWishesSection: Int = 1
+        static let addWishRows: Int = 1
     }
 
     private let table: UITableView = UITableView(frame: .zero)
@@ -38,20 +43,40 @@ final class WishStoringViewController: UIViewController {
 // MARK: - UITableViewDataSource
 
 extension WishStoringViewController: UITableViewDataSource {
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return Constants.numberOfSections
+    }
+
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return wishArray.count
+        switch section {
+        case Constants.addWishSection:
+            return Constants.addWishRows
+        case Constants.writtenWishesSection:
+            return wishArray.count
+        default:
+            return 0
+        }
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(
-            withIdentifier: WrittenWishCell.reuseId,
-            for: indexPath
-        )
+        switch indexPath.section {
+        case Constants.addWishSection:
+            return UITableViewCell()
 
-        guard let wishCell = cell as? WrittenWishCell else { return cell }
+        case Constants.writtenWishesSection:
+            let cell = tableView.dequeueReusableCell(
+                withIdentifier: WrittenWishCell.reuseId,
+                for: indexPath
+            )
 
-        wishCell.configure(with: wishArray[indexPath.row])
+            guard let wishCell = cell as? WrittenWishCell else { return cell }
 
-        return wishCell
+            wishCell.configure(with: wishArray[indexPath.row])
+
+            return wishCell
+
+        default:
+            return UITableViewCell()
+        }
     }
 }
