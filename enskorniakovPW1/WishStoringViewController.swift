@@ -30,6 +30,7 @@ final class WishStoringViewController: UIViewController {
         table.rowHeight = UITableView.automaticDimension
 
         table.register(WrittenWishCell.self, forCellReuseIdentifier: WrittenWishCell.reuseId)
+        table.register(AddWishCell.self, forCellReuseIdentifier: AddWishCell.reuseId)
 
         NSLayoutConstraint.activate([
             table.topAnchor.constraint(equalTo: view.topAnchor, constant: Constants.tableOffset),
@@ -61,7 +62,21 @@ extension WishStoringViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         switch indexPath.section {
         case Constants.addWishSection:
-            return UITableViewCell()
+            let cell = tableView.dequeueReusableCell(
+                withIdentifier: AddWishCell.reuseId,
+                for: indexPath
+            )
+
+            guard let addWishCell = cell as? AddWishCell else { return cell }
+
+            addWishCell.addWish = { [weak self] wish in
+                guard let self else { return }
+
+                self.wishArray.append(wish)
+                self.table.reloadData()
+            }
+
+            return addWishCell
 
         case Constants.writtenWishesSection:
             let cell = tableView.dequeueReusableCell(

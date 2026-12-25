@@ -42,6 +42,7 @@ final class WrittenWishCell: UITableViewCell {
         wrap.layer.cornerRadius = Constants.wrapRadius
 
         wrap.addSubview(wishLabel)
+        wishLabel.numberOfLines = 0
         wishLabel.translatesAutoresizingMaskIntoConstraints = false
 
         NSLayoutConstraint.activate([
