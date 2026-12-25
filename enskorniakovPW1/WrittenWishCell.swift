@@ -9,9 +9,17 @@ final class WrittenWishCell: UITableViewCell {
         static let wrapOffsetV: CGFloat = 8
         static let wrapOffsetH: CGFloat = 16
         static let wishLabelOffset: CGFloat = 12
+        static let labelHorizontalOffset: CGFloat = 48
+
+        static let menuButtonSize: CGFloat = 44
+        static let menuButtonOffset: CGFloat = 4
+        static let menuIcon: String = "ellipsis"
+        static let menuColor: UIColor = .systemPink
+        static let menuAccessibilityLabel: String = "Wish actions"
     }
 
     private let wishLabel: UILabel = UILabel()
+    private let menuButton: UIButton = UIButton(type: .system)
 
     // MARK: - Lifecycle
 
@@ -25,36 +33,56 @@ final class WrittenWishCell: UITableViewCell {
         fatalError("init(coder:) has not been implemented")
     }
 
-    func configure(with wish: String) {
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        wishLabel.text = nil
+        menuButton.menu = nil
+    }
+
+    func configure(with wish: String, menu: UIMenu) {
         wishLabel.text = wish
-        wishLabel.textAlignment = .center
+        menuButton.menu = menu
     }
 
     private func configureUI() {
         selectionStyle = .none
         backgroundColor = .clear
 
-        let wrap: UIView = UIView()
-
+        let wrap = UIView()
         contentView.addSubview(wrap)
+
         wrap.translatesAutoresizingMaskIntoConstraints = false
         wrap.backgroundColor = Constants.wrapColor
         wrap.layer.cornerRadius = Constants.wrapRadius
 
         wrap.addSubview(wishLabel)
-        wishLabel.numberOfLines = 0
         wishLabel.translatesAutoresizingMaskIntoConstraints = false
+        wishLabel.textAlignment = .center
+        wishLabel.numberOfLines = 0
+
+        wrap.addSubview(menuButton)
+        menuButton.translatesAutoresizingMaskIntoConstraints = false
+        menuButton.setImage(UIImage(systemName: Constants.menuIcon), for: .normal)
+        menuButton.tintColor = Constants.menuColor
+        menuButton.accessibilityLabel = Constants.menuAccessibilityLabel
+        menuButton.showsMenuAsPrimaryAction = true
 
         NSLayoutConstraint.activate([
             wrap.topAnchor.constraint(equalTo: contentView.topAnchor, constant: Constants.wrapOffsetV),
             wrap.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -Constants.wrapOffsetV),
             wrap.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: Constants.wrapOffsetH),
             wrap.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -Constants.wrapOffsetH),
+            wrap.heightAnchor.constraint(greaterThanOrEqualToConstant: Constants.menuButtonSize),
 
             wishLabel.topAnchor.constraint(equalTo: wrap.topAnchor, constant: Constants.wishLabelOffset),
             wishLabel.bottomAnchor.constraint(equalTo: wrap.bottomAnchor, constant: -Constants.wishLabelOffset),
-            wishLabel.leadingAnchor.constraint(equalTo: wrap.leadingAnchor, constant: Constants.wishLabelOffset),
-            wishLabel.trailingAnchor.constraint(equalTo: wrap.trailingAnchor, constant: -Constants.wishLabelOffset)
+            wishLabel.leadingAnchor.constraint(equalTo: wrap.leadingAnchor, constant: Constants.labelHorizontalOffset),
+            wishLabel.trailingAnchor.constraint(equalTo: wrap.trailingAnchor, constant: -Constants.labelHorizontalOffset),
+
+            menuButton.centerYAnchor.constraint(equalTo: wrap.centerYAnchor),
+            menuButton.trailingAnchor.constraint(equalTo: wrap.trailingAnchor, constant: -Constants.menuButtonOffset),
+            menuButton.widthAnchor.constraint(equalToConstant: Constants.menuButtonSize),
+            menuButton.heightAnchor.constraint(equalToConstant: Constants.menuButtonSize)
         ])
     }
 }
